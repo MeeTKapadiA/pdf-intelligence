@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Intelligence - Offline RAG</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>PDF Intelligence</h1>
+            <p class="subtitle">Fully offline document Q&A · No hallucinations</p>
+            <div id="ollama-status" class="status-badge">Ready</div>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section card">
+                <h2>Upload PDF</h2>
+                <div id="dropzone" class="dropzone">
+                    <input type="file" id="file-input" accept=".pdf" hidden>
+                    <div class="dropzone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Drag & drop your PDF here, or <span class="browse-link">browse</span></p>
+                        <p class="hint">Supports manuals, docs, large PDFs (100+ pages)</p>
+                    </div>
+                </div>
+                <div id="upload-progress" class="upload-progress hidden">
+                    <div class="spinner"></div>
+                    <p class="progress-title">Processing PDF...</p>
+                    <div id="progress-stages" class="progress-stages">
+                        <span class="stage" data-stage="parsing">Parsing</span>
+                        <span class="stage" data-stage="chunking">Chunking</span>
+                        <span class="stage" data-stage="embedding">Embedding</span>
+                        <span class="stage" data-stage="indexing">Indexing</span>
+                        <span class="stage" data-stage="ready">Ready</span>
+                    </div>
+                    <p class="progress-note">100+ page PDFs may take 2–3 minutes. Please wait.</p>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section id="summary-section" class="summary-section card hidden">
+                <h2>Document Summary</h2>
+                <p id="summary-filename" class="summary-filename"></p>
+                <div id="summary-content" class="summary-content"></div>
+            </section>
+
+            <!-- Chat Section -->
+            <section id="chat-section" class="chat-section card hidden">
+                <h2>Ask Questions</h2>
+                <p class="chat-hint">Answers are based strictly on the uploaded document</p>
+                <div id="chat-messages" class="chat-messages"></div>
+                <form id="chat-form" class="chat-form">
+                    <input type="text" id="chat-input" placeholder="Ask about the document..." autocomplete="off">
+                    <button type="submit" id="send-btn">
+                        <span class="btn-text">Send</span>
+                        <span class="btn-loading hidden"><span class="mini-spinner"></span></span>
+                    </button>
+                </form>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Runs fully offline · PyMuPDF · Ollama · FAISS</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
